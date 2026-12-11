@@ -1,6 +1,7 @@
-window.addEventListener('DOMContentLoaded', () => {
+(function initGameEngine() {
   if (typeof THREE === 'undefined') {
-    console.error('Three.js yüklenemedi!');
+    // Three.js henüz yüklenmediyse 50ms sonra tekrar dene
+    setTimeout(initGameEngine, 50);
     return;
   }
 
@@ -120,14 +121,16 @@ window.addEventListener('DOMContentLoaded', () => {
           scene.remove(laser);
           lasers.splice(lIdx, 1);
           score += 100;
-          document.getElementById('score').textContent = score;
+          const scoreEl = document.getElementById('score');
+          if(scoreEl) scoreEl.textContent = score;
         }
       });
 
       // Oyuncu Çarpışması
       if(enemies[i] && enemies[i].position.distanceTo(shipGroup.position) < 1.2) {
         health -= 20;
-        document.getElementById('health-bar').style.width = health + '%';
+        const healthBar = document.getElementById('health-bar');
+        if(healthBar) healthBar.style.width = health + '%';
         createExplosion(shipGroup.position, 0xffffff);
         scene.remove(enemies[i]);
         enemies.splice(i, 1);
@@ -158,4 +161,4 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   animate();
-});
+})();
