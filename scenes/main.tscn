@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://b8x2k1l6p4j2"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0392157, 0.0431373, 0.0627451, 1)
+
+[node name="TopologyCanvas" type="Node2D" parent="."]
+
+[node name="Connections" type="Node2D" parent="TopologyCanvas"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Header" type="VBoxContainer" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 50.0
+offset_top = 80.0
+offset_right = -50.0
+offset_bottom = 250.0
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="UI/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "NEOCODE VPN"
+horizontal_alignment = 1
+
+[node name="Stats" type="HBoxContainer" parent="UI/Header"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 100
+
+[node name="PingBox" type="VBoxContainer" parent="UI/Header/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Header/Stats/PingBox"]
+layout_mode = 2
+text = "PING"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="UI/Header/Stats/PingBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.94902, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "-- ms"
+
+[node name="JitterBox" type="VBoxContainer" parent="UI/Header/Stats"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Header/Stats/JitterBox"]
+layout_mode = 2
+text = "JITTER"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="UI/Header/Stats/JitterBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0.533333, 1)
+theme_override_font_sizes/font_size = 48
+text = "-- ms"
+
+[node name="ConnectBtn" type="Button" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 42
+text = "CONNECT NOW"
+
+[node name="ServerList" type="ScrollContainer" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = 100.0
+offset_right = 450.0
+offset_bottom = 600.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/ServerList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
