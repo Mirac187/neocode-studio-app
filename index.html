@@ -1,27 +1,18 @@
-<!-- Mevcut .server-card div'ini bul ve şu şekilde güncelle -->
-      <div class="server-card" id="open-server-list" style="cursor: pointer;">
-        <div class="card-header">LOKASYON SEÇ (DEĞİŞTİRMEK İÇİN TIKLA)</div>
-        <div class="selected-server">
-          <div class="server-info">
-            <span class="flag" id="active-flag">🌐</span>
-            <div>
-              <strong id="active-server-name">Otomatik Seçim</strong>
-              <small id="active-server-ip">En düşük gecikme tüneli</small>
-            </div>
-          </div>
-          <div class="arrow-icon">❯</div>
-        </div>
-      </div>
-
-<!-- Sayfanın en altına, nav'dan hemen önce şu Modal'ı ekle -->
-    <div id="server-modal" class="modal">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h3>Proton Sunucuları</h3>
-          <button id="close-modal">✕</button>
-        </div>
-        <div id="server-list-container">
-          <!-- Sunucular JS ile buraya dolacak -->
-        </div>
-      </div>
-    </div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoCode 3D Flight Arena</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/three@0.170.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="hud">
+    <div class="hud-stat">SCORE <span id="score">0</span></div>
+    <div class="hud-hint">WASD / Arrows · Space Boost</div>
+  </div>
+  <script src="https://unpkg.com/three@0.170.0/build/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
