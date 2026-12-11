@@ -1,7 +1,7 @@
 :root {
-  --primary: #00e5ff;
-  --bg: #05070a;
-  --surface: #12141c;
+  --primary: #6d4aff; /* Proton Purple */
+  --bg: #0e0e1a;
+  --surface: #1a1a2e;
   --text: #ffffff;
   --danger: #ff3d00;
 }
