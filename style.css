@@ -6,14 +6,11 @@
     --text-main: #e0e0e0;
     --text-dim: #888;
     --success: #00ff88;
-    --danger: #ff4444;
 }
-
-* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Segoe UI', Roboto, sans-serif;
     background: var(--bg-dark);
     color: var(--text-main);
     overflow: hidden;
@@ -73,7 +70,7 @@ body {
 
 .stat label {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-dim);
     text-transform: uppercase;
 }
@@ -88,16 +85,19 @@ body {
     margin-top: 30px;
     background: #000;
     border-radius: 15px;
-    height: 350px;
+    height: 400px;
+    position: relative;
     border: 1px solid #333;
-    overflow: hidden;
 }
 
-canvas { width: 100%; height: 100%; display: block; }
+canvas {
+    width: 100%;
+    height: 100%;
+}
 
 .server-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 15px;
     margin-top: 30px;
 }
@@ -111,25 +111,28 @@ canvas { width: 100%; height: 100%; display: block; }
     transition: 0.2s;
 }
 
-.server-card.selected { border-color: var(--accent); background: rgba(0, 242, 255, 0.05); }
+.server-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
 
 .status-card {
     margin-top: auto;
-    padding: 15px;
-    background: rgba(0,0,0,0.2);
-    border-radius: 10px;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    text-align: center;
 }
 
 button {
     background: var(--accent);
     color: #000;
     border: none;
-    padding: 12px;
-    border-radius: 6px;
+    padding: 12px 25px;
+    border-radius: 5px;
     font-weight: bold;
     cursor: pointer;
     width: 100%;
-    transition: 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 0 15px var(--accent-glow);
 }
-
-button:hover { opacity: 0.9; transform: scale(1.02); }

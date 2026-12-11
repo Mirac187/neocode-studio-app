@@ -1,164 +1,176 @@
-"use strict";
-
 class VPNCore {
     constructor() {
         this.nodes = [
-            { id: "local", name: "Your PC", x: 80, y: 175, type: "client" },
-            { id: "v-fra", name: "Frankfurt-1", x: 300, y: 80, type: "vpn", rtt: 35 },
-            { id: "v-ist", name: "Istanbul-1", x: 300, y: 270, type: "vpn", rtt: 15 },
-            { id: "v-lon", name: "London-1", x: 300, y: 175, type: "vpn", rtt: 45 },
-            { id: "game", name: "Game Server", x: 550, y: 175, type: "target" }
+            { id: 'local', name: 'Your PC', x: 100, y: 200, type: 'client' },
+            { id: 'v-fra', name: 'Frankfurt-1', x: 350, y: 100, type: 'vpn', rtt: 35 },
+            { id: 'v-ist', name: 'Istanbul-1', x: 350, y: 300, type: 'vpn', rtt: 15 },
+            { id: 'v-lon', name: 'London-1', x: 350, y: 200, type: 'vpn', rtt: 45 },
+            { id: 'game', name: 'Game Server (EU)', x: 700, y: 200, type: 'target' }
         ];
         
         this.isConnected = false;
-        this.selectedNode = this.nodes[2]; // Istanbul default
+        this.selectedNode = this.nodes[2]; // Default Istanbul
+        this.canvas = document.getElementById('topologyCanvas');
+        this.ctx = this.canvas.getContext('2d');
         this.particles = [];
+        
         this.init();
     }
 
     init() {
-        this.canvas = document.getElementById("topologyCanvas");
-        this.ctx = this.canvas.getContext("2d");
-        this.resize();
-        
-        window.addEventListener("resize", () => this.resize());
-        document.getElementById("connect-btn").addEventListener("click", () => this.toggleConnection());
-        
+        this.resizeCanvas();
+        window.addEventListener('resize', () => this.resizeCanvas());
         this.renderServers();
         this.animate();
+        
+        document.getElementById('connect-btn').addEventListener('click', () => this.toggleConnection());
     }
 
-    resize() {
-        const rect = this.canvas.parentElement.getBoundingClientRect();
-        this.canvas.width = rect.width;
-        this.canvas.height = rect.height;
+    resizeCanvas() {
+        this.canvas.width = this.canvas.offsetWidth;
+        this.canvas.height = this.canvas.offsetHeight;
     }
 
     toggleConnection() {
         this.isConnected = !this.isConnected;
-        const btn = document.getElementById("connect-btn");
-        const status = document.getElementById("connection-status");
+        const btn = document.getElementById('connect-btn');
+        const status = document.getElementById('connection-status');
         
         if (this.isConnected) {
             btn.innerText = "DISCONNECT";
             btn.style.background = "#ff4444";
-            status.innerText = "Connected: " + this.selectedNode.name;
+            status.innerText = "Connected via " + this.selectedNode.name;
             status.style.color = "#00ff88";
-            this.startSimulation();
+            this.startMetrics();
         } else {
             btn.innerText = "CONNECT NOW";
             btn.style.background = "#00f2ff";
             status.innerText = "Disconnected";
             status.style.color = "#888";
-            this.stopSimulation();
+            this.stopMetrics();
         }
     }
 
     renderServers() {
-        const container = document.getElementById("server-list");
-        container.innerHTML = "";
-        this.nodes.filter(n => n.type === "vpn").forEach(node => {
-            const card = document.createElement("div");
-            card.className = `server-card ${this.selectedNode.id === node.id ? "selected" : ""}`;
-            card.innerHTML = `<strong>${node.name}</strong><br><small style="color:#00f2ff">${node.rtt}ms</small>`;
+        const container = document.getElementById('server-list');
+        this.nodes.filter(n => n.type === 'vpn').forEach(node => {
+            const card = document.createElement('div');
+            card.className = 'server-card';
+            card.innerHTML = `
+                <div style="font-weight:bold">${node.name}</div>
+                <div style="color:#00f2ff; font-size:12px">Est. Ping: ${node.rtt}ms</div>
+            `;
             card.onclick = () => {
                 this.selectedNode = node;
-                this.renderServers();
                 if(this.isConnected) this.toggleConnection();
             };
             container.appendChild(card);
         });
     }
 
-    startSimulation() {
-        this.simInterval = setInterval(() => {
-            const ping = this.selectedNode.rtt + Math.floor(Math.random() * 4);
-            document.getElementById("ping-val").innerText = ping + " ms";
-            document.getElementById("jitter-val").innerText = Math.floor(Math.random() * 3) + " ms";
-            this.spawnPacket();
-        }, 600);
+    startMetrics() {
+        this.metricsInterval = setInterval(() => {
+            const basePing = this.selectedNode.rtt + Math.floor(Math.random() * 5);
+            const jitter = Math.floor(Math.random() * 3);
+            document.getElementById('ping-val').innerText = `${basePing} ms`;
+            document.getElementById('jitter-val').innerText = `${jitter} ms`;
+            
+            // Simüle edilen UDP paketleri
+            if(Math.random() > 0.1) this.spawnPacket();
+        }, 500);
     }
 
-    stopSimulation() {
-        clearInterval(this.simInterval);
-        document.getElementById("ping-val").innerText = "-- ms";
-        document.getElementById("jitter-val").innerText = "-- ms";
-        this.particles = [];
+    stopMetrics() {
+        clearInterval(this.metricsInterval);
+        document.getElementById('ping-val').innerText = "-- ms";
+        document.getElementById('jitter-val').innerText = "-- ms";
     }
 
     spawnPacket() {
         this.particles.push({
-            x: 80, y: 175,
+            x: 100, y: 200,
             targetX: this.selectedNode.x,
             targetY: this.selectedNode.y,
             progress: 0,
-            stage: 1
+            stage: 'to-vpn'
         });
+    }
+
+    drawNode(node) {
+        const { x, y, name, type } = node;
+        const ctx = this.ctx;
+        
+        ctx.beginPath();
+        ctx.arc(x, y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = type === 'vpn' ? '#00f2ff' : (type === 'client' ? '#fff' : '#ff4444');
+        ctx.fill();
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = ctx.fillStyle;
+        
+        ctx.fillStyle = "#fff";
+        ctx.font = "12px Arial";
+        ctx.fillText(name, x - 20, y + 25);
+        ctx.shadowBlur = 0;
     }
 
     animate() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         
-        // Draw Static Connections
-        this.ctx.setLineDash([5, 5]);
-        this.ctx.strokeStyle = "rgba(255,255,255,0.1)";
-        this.nodes.forEach(n => {
-            if(n.type === "vpn") {
+        // Draw Connections
+        this.ctx.strokeStyle = "rgba(255,255,255,0.05)";
+        this.ctx.lineWidth = 1;
+        this.nodes.forEach(node => {
+            if(node.type === 'vpn') {
                 this.ctx.beginPath();
-                this.ctx.moveTo(80, 175);
-                this.ctx.lineTo(n.x, n.y);
-                this.ctx.lineTo(550, 175);
+                this.ctx.moveTo(100, 200);
+                this.ctx.lineTo(node.x, node.y);
+                this.ctx.lineTo(700, 200);
                 this.ctx.stroke();
             }
         });
 
-        // Draw Active Route
+        // Active Route
         if(this.isConnected) {
-            this.ctx.setLineDash([]);
-            this.ctx.strokeStyle = "rgba(0, 242, 255, 0.5)";
+            this.ctx.strokeStyle = "rgba(0, 242, 255, 0.4)";
             this.ctx.lineWidth = 2;
             this.ctx.beginPath();
-            this.ctx.moveTo(80, 175);
+            this.ctx.moveTo(100, 200);
             this.ctx.lineTo(this.selectedNode.x, this.selectedNode.y);
-            this.ctx.lineTo(550, 175);
+            this.ctx.lineTo(700, 200);
             this.ctx.stroke();
         }
 
         // Draw Nodes
-        this.nodes.forEach(n => {
-            this.ctx.beginPath();
-            this.ctx.arc(n.x, n.y, 6, 0, Math.PI*2);
-            this.ctx.fillStyle = n.type === "vpn" ? "#00f2ff" : (n.type === "client" ? "#fff" : "#ff4444");
-            this.ctx.fill();
-            this.ctx.fillStyle = "#888";
-            this.ctx.font = "10px Arial";
-            this.ctx.fillText(n.name, n.x - 20, n.y + 20);
-        });
+        this.nodes.forEach(n => this.drawNode(n));
 
-        // Update Particles
-        for(let i = this.particles.length - 1; i >= 0; i--) {
-            let p = this.particles[i];
-            p.progress += 0.025;
+        // Animate Packets (UDP Simulation)
+        this.particles.forEach((p, index) => {
+            p.progress += 0.02;
+            let currentX, currentY;
             
-            let curX, curY;
-            if(p.stage === 1) {
-                curX = 80 + (p.targetX - 80) * p.progress;
-                curY = 175 + (p.targetY - 175) * p.progress;
-                if(p.progress >= 1) { p.stage = 2; p.progress = 0; }
+            if(p.stage === 'to-vpn') {
+                currentX = 100 + (p.targetX - 100) * p.progress;
+                currentY = 200 + (p.targetY - 200) * p.progress;
+                if(p.progress >= 1) {
+                    p.stage = 'to-target';
+                    p.progress = 0;
+                    p.startX = p.targetX;
+                    p.startY = p.targetY;
+                }
             } else {
-                curX = p.targetX + (550 - p.targetX) * p.progress;
-                curY = p.targetY + (175 - p.targetY) * p.progress;
-                if(p.progress >= 1) this.particles.splice(i, 1);
+                currentX = p.startX + (700 - p.startX) * p.progress;
+                currentY = p.startY + (200 - p.startY) * p.progress;
+                if(p.progress >= 1) this.particles.splice(index, 1);
             }
 
             this.ctx.fillStyle = "#00f2ff";
             this.ctx.beginPath();
-            this.ctx.arc(curX, curY, 3, 0, Math.PI*2);
+            this.ctx.arc(currentX, currentY, 3, 0, Math.PI * 2);
             this.ctx.fill();
-        }
+        });
 
         requestAnimationFrame(() => this.animate());
     }
 }
 
-window.onload = () => new VPNCore();
+new VPNCore();
