@@ -1,47 +1,24 @@
 name: Build Android APK
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
-
+on: [push]
 jobs:
   android-apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-      - uses: android-actions/setup-android@v4
-      - name: Prepare Web Assets & Build Capacitor APK
+        with: { node-version: '20' }
+      - name: Install Capacitor & Build
         run: |
-          set -e
-          rm -rf _cap_build
-          mkdir -p _cap_build/www
-          for item in *; do
-            case "$item" in
-              _cap_build|node_modules|android|dist|build|.git|.github) continue ;;
-            esac
-            cp -r "$item" _cap_build/www/ 2>/dev/null || true
-          done
-          if [ ! -f "_cap_build/www/index.html" ]; then
-            printf '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeoCodeGame</title></head><body><script src="game.js"></script></body></html>' > _cap_build/www/index.html
-          fi
-          cd _cap_build
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "NeoCodeGame" "studio.neocode.game" --web-dir www
+          npx cap init "NeoProton" "com.neoproton.vpn" --web-dir .
           npx cap add android
           npx cap copy android
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+      - name: Build APK
+        run: |
+          cd android && chmod +x gradlew
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: NeoCodeGame-android-apk
-          path: _cap_build/android/app/build/outputs/apk/debug/*.apk
+          name: NeoProton-VPN-Debug-APK
+          path: android/app/build/outputs/apk/debug/*.apk
