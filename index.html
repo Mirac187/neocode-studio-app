@@ -1,55 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeoCode VPN - Ultra Low Latency</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NeoVPN Mobile</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="app-container">
-        <aside class="sidebar">
-            <div class="logo">NEO<span>CODE</span></div>
-            <nav>
-                <div class="nav-item active">Dashboard</div>
-                <div class="nav-item">Server List</div>
-                <div class="nav-item">Optimization</div>
-                <div class="nav-item">Settings</div>
-            </nav>
-            <div class="status-card">
-                <p>Status: <span id="connection-status">Disconnected</span></p>
-                <button id="connect-btn">CONNECT NOW</button>
-            </div>
-        </aside>
-
-        <main class="main-content">
-            <header>
-                <h1>Network Topology & RTT Monitor</h1>
-                <div class="stats-bar">
-                    <div class="stat">
-                        <label>Current Ping</label>
-                        <span id="ping-val">-- ms</span>
-                    </div>
-                    <div class="stat">
-                        <label>Jitter</label>
-                        <span id="jitter-val">-- ms</span>
-                    </div>
-                    <div class="stat">
-                        <label>Packet Loss</label>
-                        <span id="loss-val">0.00%</span>
-                    </div>
-                </div>
-            </header>
-
-            <section class="topology-view">
-                <canvas id="topologyCanvas"></canvas>
-            </section>
-
-            <section class="server-grid" id="server-list">
-                <!-- Servers will be injected here -->
-            </section>
-        </main>
+  <div class="android-container">
+    <!-- Üst Bar -->
+    <div class="status-bar">
+      <span id="clock">12:00</span>
+      <div class="icons">📶 🔋</div>
     </div>
-    <script src="vpn-core.js"></script>
+
+    <!-- Ana İçerik -->
+    <main class="app-content">
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo-hex">N</div>
+          <h1>NEO<span>VPN</span></h1>
+        </div>
+        <div class="mode-badge">GAMING MODE</div>
+      </header>
+
+      <div class="connection-sphere">
+        <div class="pulse-ring"></div>
+        <div class="core-circle" id="main-toggle">
+          <div class="power-icon">⏻</div>
+          <span id="toggle-text">BAĞLAN</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="label">GECİKME</span>
+          <span class="value" id="ping-val">-- ms</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">STABİLİTE</span>
+          <span class="value" id="stability-val">%0</span>
+        </div>
+      </div>
+
+      <div class="server-card">
+        <div class="card-header">EN HIZLI SUNUCU</div>
+        <div class="selected-server" id="server-selector">
+          <div class="server-info">
+            <span class="flag">🇹🇷</span>
+            <div>
+              <strong id="active-server-name">Otomatik Seçim</strong>
+              <small id="active-server-ip">En düşük ping rotası</small>
+            </div>
+          </div>
+          <span class="chevron">❯</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Alt Navigasyon -->
+    <nav class="bottom-nav">
+      <div class="nav-item active">🏠<span>Ana Sayfa</span></div>
+      <div class="nav-item">🌍<span>Sunucular</span></div>
+      <div class="nav-item">⚙️<span>Ayarlar</span></div>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
